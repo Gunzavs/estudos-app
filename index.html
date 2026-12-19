@@ -285,16 +285,18 @@ import { getAnalytics } from "firebase/analytics";
 // Your web app's Firebase configuration
 // For Firebase JS SDK v7.20.0 and later, measurementId is optional
 const firebaseConfig = {
-  apiKey: "AIzaSyD5NYkv5h77Lx8IEBPOuxiK9kenXjJiE-c",
-  authDomain: "carteira-c929f.firebaseapp.com",
-  projectId: "carteira-c929f",
-  storageBucket: "carteira-c929f.firebasestorage.app",
-  messagingSenderId: "982392019151",
-  appId: "1:982392019151:web:10b9bb3f96480b32267fba",
-  measurementId: "G-QFDM01P751"
+  apiKey: "AIzaSyDqjalafwk2qnF0dFRwXxo4jGss7xFrQ2Y",
+  authDomain: "estudo-31756.firebaseapp.com",
+  projectId: "estudo-31756",
+  storageBucket: "estudo-31756.firebasestorage.app",
+  messagingSenderId: "176097028848",
+  appId: "1:176097028848:web:025c8e3efd982643123035",
+  measurementId: "G-DCNZDMRD8T"
 };
 
 // Initialize Firebase
+const app = initializeApp(firebaseConfig);
+const analytics = getAnalytics(app);
 const app = initializeApp(firebaseConfig);
 const analytics = getAnalytics(app);
 const $=s=>document.querySelector(s);
