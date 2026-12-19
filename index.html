@@ -310,7 +310,7 @@ function drawNav(){
     $('#nvacc').onclick=()=>{nv.classList.remove('open');const a=window.__acct||{};if(a.prev||a.user)ajustes();else entrar()};
   }
   nv.querySelectorAll('button[data-t]').forEach(b=>{b.classList.toggle('on',b.dataset.t===tab);if(b.dataset.t==='rev'){const bd=b.querySelector('.bd');bd.textContent=n;bd.style.display=n?'':'none'}});
-  const a=window.__acct||{};$('#nvacc').style.display=a.prev?'none':'';$('#nvacl').textContent=a.user?(a.user.email||'Conta'):'Entrar com o Google';
+  const a=window.__acct||{};$('#nvacc').style.display='';$('#nvacl').textContent=a.prev?'Conta (prévia)':a.user?(a.user.email||'Conta'):'Entrar com o Google';
 }
 const entrar=()=>{const a=window.__acct||{};if(!a.cfg)nuvemInfo();else a.login()};
 
@@ -553,7 +553,7 @@ function buscar(){
 }
 function homeExtra(){
   const a=window.__acct||{},bn=(!a.prev&&!a.user)?`<div class="card" style="margin-bottom:20px;display:flex;gap:14px;align-items:center;flex-wrap:wrap"><div style="flex:1;min-width:200px"><b>Salve na nuvem</b><div class="pg">Entre com a sua conta para guardar tudo e usar no celular, tablet e computador.</div></div><button class="btn" id="hlogin">Entrar com o Google</button></div>`:'';
-  return bn+homeExtra2()}
+  return (a.prev?'<div class="card" style="margin-bottom:20px"><b>Prévia no Claude</b><div class="pg">Aqui seus dados ficam na sua conta do Claude e sincronizam nos aparelhos em que você abrir este link com a mesma conta. O login com o Google só existe na versão hospedada do app.</div></div>':'')+bn+homeExtra2()}
 function homeExtra2(){
   const notes=items.filter(i=>i.kind==='study'||i.kind==='note'),qn=items.filter(i=>i.kind==='q').length,cn=cadNames().filter(Boolean).length;
   if(!notes.length){const st=[[cn>0,'Crie uma disciplina','Ex.: Português, Violino, Matemática','nc'],[false,'Escreva sua primeira anotação','Cole imagens e digite / para comandos','nn'],[qn>0,'Crie uma questão para revisar','Revisar com questões fixa muito mais','nq']];
